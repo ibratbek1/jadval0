@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maktab Oshxonasi — Premium Menyu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #d32f2f;
+      --primary-dark: #b71c1c;
+      --gold: #f9c851;
+      --dark: #1a1a1a;
+      --light: #f8f5f2;
+      --gray: #444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Background dekor */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(211,47,47,0.07) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(249,200,81,0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* Header */
+    header {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+                  url('https://images.unsplash.com/photo-1606857521015-7f9fcf423740?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80') center/cover no-repeat;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4.5rem, 12vw, 9rem);
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      margin-bottom: 0.3em;
+      animation: titleReveal 1.8s ease-out;
+    }
+
+    header .subtitle {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 300;
+      letter-spacing: 6px;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 5vh;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      opacity: 0.7;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes titleReveal {
+      0%   { opacity: 0; transform: translateY(80px) scale(0.92); }
+      60%  { opacity: 0.4; transform: translateY(20px) scale(1.02); }
+      100% { opacity: 1;  transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(26,26,26,0.92);
+      backdrop-filter: blur(12px);
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      transition: all 0.4s;
+    }
+
+    nav.scrolled {
+      padding: 0.8rem 5%;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 0.9rem 2.2rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(249,200,81,0.25), transparent);
+      transform: translateX(-100%);
+      transition: 0.7s;
+    }
+
+    .nav-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--gold);
+      color: var(--dark);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(249,200,81,0.35);
+    }
+
+    /* Main content */
+    main {
+      padding: 12vh 5% 15vh;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 5.5rem);
+      color: var(--primary);
+      text-align: center;
+      margin: 1em 0 1.5em;
+      position: relative;
+    }
+
+    h2.section-title::after {
+      content: '';
+      width: 120px;
+      height: 4px;
+      background: var(--gold);
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    /* Menu grid – masonry + hover effects */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-18px) scale(1.03);
+      box-shadow: 0 35px 70px rgba(0,0,0,0.22);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.12);
+    }
+
+    .card-content {
+      padding: 2rem 1.8rem;
+    }
+
+    .dish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      margin-bottom: 0.6rem;
+      color: var(--dark);
+    }
+
+    .description {
+      color: #555;
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .price {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-block;
+      background: rgba(211,47,47,0.08);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.5rem 1.1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      transform: rotate(8deg);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      header h1       { font-size: 5.5rem; }
+      .menu-grid      { grid-template-columns: 1fr; }
+      nav             { flex-wrap: wrap; gap: 1rem; padding: 1rem 3%; }
+      .nav-btn        { padding: 0.8rem 1.6rem; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+
+<header>
+  <h1>MAKTAB OSHXONASI</h1>
+  <div class="subtitle">Taomlar — sevgi bilan tayyorlanadi</div>
+  <div class="scroll-hint">Pastga suring ↓</div>
+</header>
+
+<nav id="main-nav">
+  <button class="nav-btn active" data-target="nonushta">Nonushta</button>
+  <button class="nav-btn" data-target="tushlik">Tushlik</button>
+  <button class="nav-btn" data-target="kechki">Kechki ovqat</button>
+  <button class="nav-btn" data-target="ichimliklar">Ichimliklar</button>
+</nav>
+
+<main>
+
+  <section id="nonushta" class="menu-section active">
+    <h2 class="section-title">Nonushta</h2>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="badge">Hit!</div>
+        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=80" alt="Qaymoq non">
+        <div class="card-content">
+          <h3 class="dish-name">Qaymoqli tandir non</h3>
+          <p class="description">Issiq tandir non, tabiiy qaymoq va sariyog‘ bilan</p>
+          <div class="price">8 000 so‘m</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="1_1650567546.jpg" alt="Omlet">
+        <div class="card-content">
+          <h3 class="dish-name">Sabzavotli omlet</h3>
+          <p class="description">Pomidor, qalampir, piyoz, pishloq va yangi ko‘katlar</p>
+          <div class="price">12 000 so‘m</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="2.jpg" alt="Choy">
+        <div class="card-content">
+          <h3 class="dish-name">O‘zbek choyi + non + murabbo</h3>
+          <p class="description">An’anaviy choynakda pishirilgan choy</p>
+          <div class="price">6 500 so‘m</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section id="tushlik" class="menu-section">
+    <h2 class="section-title">Tushlik</h2>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="badge">Osh</div>
+        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80" alt="Palov">
+        <div class="card-content">
+          <h3 class="dish-name">Farg‘ona palovi</h3>
+          <p class="description">Go‘sht, sabzi, guruch va ziravorlarning mukammal uyg‘unligi</p>
+          <div class="price">28 000 so‘m</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Sho‘rva">
+        <div class="card-content">
+          <h3 class="dish-name">Go‘shtli sho‘rva</h3>
+          <p class="description">Uy qo‘y go‘shti, kartoshka, sabzavotlar bilan</p>
+          <div class="price">18 000 so‘m</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section id="kechki" class="menu-section">
+    <h2 class="section-title">Kechki ovqat</h2>
+    <div class="menu-grid">
+      <!-- Siz xohlagancha card qo‘shishingiz mumkin -->
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80" alt="Lag‘mon">
+        <div class="card-content">
+          <h3 class="dish-name">Qo‘l tortilgan lag‘mon</h3>
+          <p class="description">Go‘sht, sabzavot va maxsus sous bilan</p>
+          <div class="price">24 000 so‘m</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="ichimliklar" class="menu-section">
+    <h2 class="section-title">Ichimliklar</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="image.webp " alt="Kompott" width="50px" height="0-50px">
+        <div class="card-content">
+          <h3 class="dish-name">Uy komposti</h3>
+          <p class="description">Tabiiy mevalardan tayyorlangan</p>
+          <div class="price">7 000 so‘m</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p> bolalarning sog‘lom ovqatlanishi birinchi o‘rinda</p>
+</footer>
+
+<script>
+  const navButtons = document.querySelectorAll('.nav-btn');
+  const sections   = document.querySelectorAll('.menu-section');
+
+  function showSection(targetId) {
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(targetId).classList.add('active');
+
+    navButtons.forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`[data-target="${targetId}"]`).classList.add('active');
+  }
+
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showSection(btn.dataset.target);
+    });
+  });
+
+  // Scroll effekti uchun navbar
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 100);
+  });
+
+  // Dastlab nonushta ochiq bo‘lsin
+  showSection('nonushta');
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Dars Jadvali</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --success-color: #2ecc71;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .week-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .week-nav-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .week-nav-btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .current-week {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            background-color: white;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 18px 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+            min-width: 130px;
+        }
+        
+        .tab:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .tab.active {
+            color: var(--secondary-color);
+            border-bottom: 4px solid var(--secondary-color);
+            background-color: #f0f7ff;
+        }
+        
+        .schedule-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .day-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .lesson-card {
+            background-color: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .lesson-time {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .lesson-name {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .lesson-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+        }
+        
+        .detail-item i {
+            color: var(--secondary-color);
+            width: 20px;
+        }
+        
+        .break-time {
+            background-color: #fef9e7;
+            border-left-color: #f1c40f;
+        }
+        
+        .break-time .lesson-time {
+            background-color: #f1c40f;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .mobile-menu {
+            display: none;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .mobile-select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 2px solid #eee;
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .week-navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .lesson-card {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-alt"></i> Maktab Dars Jadvali</h1>
+            <p class="subtitle">9-sinf o'quvchilari uchun haftalik dars jadvali</p>
+        </header>
+        
+        <div class="week-navigation">
+            <button class="week-nav-btn" id="prevWeek"><i class="fas fa-chevron-left"></i> Oldingi hafta</button>
+            <div class="current-week" id="currentWeek">12-Noyabr, 2023 - Hafta</div>
+            <button class="week-nav-btn" id="nextWeek">Keyingi hafta <i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <div class="mobile-menu">
+            <select class="mobile-select" id="mobileDaySelect">
+                <option value="0">Dushanba</option>
+                <option value="1">Seshanba</option>
+                <option value="2">Chorshanba</option>
+                <option value="3">Payshanba</option>
+                <option value="4">Juma</option>
+                <option value="5">Shanba</option>
+            </select>
+        </div>
+        
+        <div class="tabs" id="dayTabs">
+            <div class="tab active" data-day="0">Dushanba</div>
+            <div class="tab" data-day="1">Seshanba</div>
+            <div class="tab" data-day="2">Chorshanba</div>
+            <div class="tab" data-day="3">Payshanba</div>
+            <div class="tab" data-day="4">Juma</div>
+            <div class="tab" data-day="5">Shanba</div>
+        </div>
+        
+        <div class="schedule-container">
+            <h2 class="day-title" id="dayTitle">Dushanba</h2>
+            <div class="lessons" id="lessonsContainer">
+                <!-- Darslar bu yerda JavaScript orqali yuklanadi -->
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Maktab Dars Jadvali. Barcha huquqlar himoyalangan.</p>
+            <p>Dars jadvali har hafta yangilanadi</p>
+        </div>
+    </div>
+    
+    <script>
+        // Dars jadvali ma'lumotlari
+        const scheduleData = {
+            "days": [
+                {
+                    "name": "Dushanba",
+                    "lessons": [
+                        {"time": "8:00 - 8:45", "name": "Matematika", "teacher": "Xolboyeva M.", "room": "304", "type": "lesson"},
+                        {"time": "8:55 - 9:40", "name": "Ona tili", "teacher": "Yuldasheva Z.", "room": "305", "type": "lesson"},
+                        {"time": "9:50 - 10:35", "name": "Fizika", "teacher": "Rahimov A.", "room": "Fizika lab", "type": "lesson"},
+                        {"time": "10:45 - 11:00", "name": "Tanaffus", "type": "break"},
+                        {"time": "11:00 - 11:45", "name": "Informatika", "teacher": "Karimov S.", "room": "Kompyuter xonasi", "type": "lesson"},
+                        {"time": "11:55 - 12:40", "name": "Tarix", "teacher": "Nosirova G.", "room": "302", "type": "lesson"}
+                    ]
+                },
+                {
+                    "name": "Seshanba",
+                    "lessons": [
+                        {"time": "8:00 - 8:45", "name": "Ingliz tili", "teacher": "Ismoilova D.", "room": "303", "type": "lesson"},
+                        {"time": "8:55 - 9:40", "name": "Biologiya", "teacher": "Hasanova N.", "room": "Biologiya lab", "type": "lesson"},
+                        {"time": "9:50 - 10:35", "name": "Matematika", "teacher": "Xolboyeva M.", "room": "304", "type": "lesson"},
+                        {"time": "10:45 - 11:00", "name": "Tanaffus", "type": "break"},
+                        {"time": "11:00 - 11:45", "name": "Geografiya", "teacher": "Olimov J.", "room": "301", "type": "lesson"},
+                        {"time": "11:55 - 12:40", "name": "Jismoniy tarbiya", "teacher": "To'rayev R.", "room": "Sport zal", "type": "lesson"}
+                    ]
+                },
+                {
+                    "name": "Chorshanba",
+                    "lessons": [
+                        {"time": "8:00 - 8:45", "name": "Kimyo", "teacher": "G'aniyeva L.", "room": "Kimyo lab", "type": "lesson"},
+                        {"time": "8:55 - 9:40", "name": "Adabiyot", "teacher": "Yuldasheva Z.", "room": "305", "type": "lesson"},
+                        {"time": "9:50 - 10:35", "name": "Rus tili", "teacher": "Petrova I.", "room": "306", "type": "lesson"},
+                        {"time": "10:45 - 11:00", "name": "Tanaffus", "type": "break"},
+                        {"time": "11:00 - 11:45", "name": "Algebra", "teacher": "Xolboyeva M.", "room": "304", "type": "lesson"},
+                        {"time": "11:55 - 12:40", "name": "Tasviriy san'at", "teacher": "Nazarov B.", "room": "San'at xonasi", "type": "lesson"}
+                    ]
+                },
+                {
+                    "name": "Payshanba",
+                    "lessons": [
+                        {"time": "8:00 - 8:45", "name": "Fizika", "teacher": "Rahimov A.", "room": "Fizika lab", "type": "lesson"},
+                        {"time": "8:55 - 9:40", "name": "Informatika", "teacher": "Karimov S.", "room": "Kompyuter xonasi", "type": "lesson"},
+                        {"time": "9:50 - 10:35", "name": "Ingliz tili", "teacher": "Ismoilova D.", "room": "303", "type": "lesson"},
+                        {"time": "10:45 - 11:00", "name": "Tanaffus", "type": "break"},
+                        {"time": "11:00 - 11:45", "name": "Geometriya", "teacher": "Xolboyeva M.", "room": "304", "type": "lesson"},
+                        {"time": "11:55 - 12:40", "name": "Tarix", "teacher": "Nosirova G.", "room": "302", "type": "lesson"}
+                    ]
+                },
+                {
+                    "name": "Juma",
+                    "lessons": [
+                        {"time": "8:00 - 8:45", "name": "Biologiya", "teacher": "Hasanova N.", "room": "Biologiya lab", "type": "lesson"},
+                        {"time": "8:55 - 9:40", "name": "Matematika", "teacher": "Xolboyeva M.", "room": "304", "type": "lesson"},
+                        {"time": "9:50 - 10:35", "name": "Ona tili", "teacher": "Yuldasheva Z.", "room": "305", "type": "lesson"},
+                        {"time": "10:45 - 11:00", "name": "Tanaffus", "type": "break"},
+                        {"time": "11:00 - 11:45", "name": "Kimyo", "teacher": "G'aniyeva L.", "room": "Kimyo lab", "type": "lesson"},
+                        {"time": "11:55 - 12:40", "name": "Jismoniy tarbiya", "teacher": "To'rayev R.", "room": "Sport zal", "type": "lesson"}
+                    ]
+                },
+                {
+                    "name": "Shanba",
+                    "lessons": [
+                        {"time": "8:00 - 8:45", "name": "Adabiyot", "teacher": "Yuldasheva Z.", "room": "305", "type": "lesson"},
+                        {"time": "8:55 - 9:40", "name": "Rus tili", "teacher": "Petrova I.", "room": "306", "type": "lesson"},
+                        {"time": "9:50 - 10:35", "name": "Geografiya", "teacher": "Olimov J.", "room": "301", "type": "lesson"},
+                        {"time": "10:45 - 11:00", "name": "Tanaffus", "type": "break"},
+                        {"time": "11:00 - 11:45", "name": "Tarbiya soati", "teacher": "Sinflar rahbari", "room": "304", "type": "lesson"},
+                        {"time": "11:55 - 12:40", "name": "Ijodiy soat", "type": "break"}
+                    ]
+                }
+            ]
+        };
+        
+        // Dastlabki holat
+        let currentDayIndex = 0;
+        let currentWeekOffset = 0;
+        
+        // Hafta sanalarini hisoblash
+        function getWeekDates(weekOffset) {
+            const now = new Date();
+            const currentDay = now.getDay(); // 0-Yakshanba, 1-Dushanba, ...
+            
+            // Dushanbaga o'tish
+            const diffToMonday = currentDay === 0 ? -6 : 1 - currentDay;
+            const monday = new Date(now);
+            monday.setDate(now.getDate() + diffToMonday + (weekOffset * 7));
+            
+            const weekDates = [];
+            for (let i = 0; i < 6; i++) {
+                const day = new Date(monday);
+                day.setDate(monday.getDate() + i);
+                weekDates.push(day);
+            }
+            
+            return weekDates;
+        }
+        
+        // Hafta nomini yangilash
+        function updateWeekDisplay() {
+            const weekDates = getWeekDates(currentWeekOffset);
+            const startDate = weekDates[0];
+            const endDate = weekDates[5];
+            
+            const options = { day: 'numeric', month: 'long' };
+            const startStr = startDate.toLocaleDateString('uz-UZ', options);
+            const endStr = endDate.toLocaleDateString('uz-UZ', options);
+            
+            document.getElementById('currentWeek').textContent = 
+                `${startStr} - ${endStr} - Hafta`;
+        }
+        
+        // Kunni o'zgartirish
+        function changeDay(dayIndex) {
+            currentDayIndex = dayIndex;
+            
+            // Tablarni yangilash
+            document.querySelectorAll('.tab').forEach((tab, index) => {
+                if (index === dayIndex) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            // Mobil tanlovni yangilash
+            document.getElementById('mobileDaySelect').value = dayIndex;
+            
+            // Kun sarlavhasini yangilash
+            const dayData = scheduleData.days[dayIndex];
+            document.getElementById('dayTitle').textContent = dayData.name;
+            
+            // Darslarni ko'rsatish
+            displayLessons(dayData.lessons);
+        }
+        
+        // Darslarni ekranga chiqarish
+        function displayLessons(lessons) {
+            const container = document.getElementById('lessonsContainer');
+            container.innerHTML = '';
+            
+            lessons.forEach(lesson => {
+                const lessonCard = document.createElement('div');
+                lessonCard.className = `lesson-card ${lesson.type === 'break' ? 'break-time' : ''}`;
+                
+                let detailsHTML = '';
+                if (lesson.type === 'lesson') {
+                    detailsHTML = `
+                        <div class="lesson-details">
+                            <div class="detail-item">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>${lesson.teacher}</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-door-open"></i>
+                                <span>${lesson.room}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    detailsHTML = `
+                        <div class="lesson-details">
+                            <div class="detail-item">
+                                <i class="fas fa-coffee"></i>
+                                <span>Dam olish vaqti</span>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                lessonCard.innerHTML = `
+                    <div class="lesson-time">${lesson.time}</div>
+                    <h3 class="lesson-name">${lesson.name}</h3>
+                    ${detailsHTML}
+                `;
+                
+                container.appendChild(lessonCard);
+            });
+        }
+        
+        // Dastlabki yuklash
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hafta nomini yangilash
+            updateWeekDisplay();
+            
+            // Dastlabki kunni ko'rsatish
+            changeDay(currentDayIndex);
+            
+            // Tablarga hodisa qo'shish
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const dayIndex = parseInt(this.getAttribute('data-day'));
+                    changeDay(dayIndex);
+                });
+            });
+            
+            // Mobil tanlovga hodisa qo'shish
+            document.getElementById('mobileDaySelect').addEventListener('change', function() {
+                const dayIndex = parseInt(this.value);
+                changeDay(dayIndex);
+            });
+            
+            // Hafta tugmalariga hodisa qo'shish
+            document.getElementById('prevWeek').addEventListener('click', function() {
+                currentWeekOffset--;
+                updateWeekDisplay();
+            });
+            
+            document.getElementById('nextWeek').addEventListener('click', function() {
+                currentWeekOffset++;
+                updateWeekDisplay();
+            });
+        });
+    </script>
+</body>
+</html>
