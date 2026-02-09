@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fanlar bo'yicha Testlar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #e63946;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .app-section {
+            display: none;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .active-section {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .nav-btn {
+            padding: 15px 25px;
+            background-color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-5px);
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .subject-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+        
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .subject-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .subject-info {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .start-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .start-btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .question-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            padding: 18px 20px;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .option.selected {
+            background-color: #e7f1ff;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            background-color: #e9ecef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .option.selected .option-letter {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-button {
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-button:hover {
+            background-color: var(--secondary);
+        }
+        
+        .nav-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .results-container {
+            text-align: center;
+        }
+        
+        .results-score {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .results-message {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+        
+        .results-details {
+            text-align: left;
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .timer {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+            padding: 8px 15px;
+            background-color: rgba(247, 37, 133, 0.1);
+            border-radius: 50px;
+        }
+        
+        .admin-panel {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .action-button {
+            padding: 12px 25px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .action-button:hover {
+            background-color: var(--secondary);
+        }
+        
+        .action-button.delete {
+            background-color: var(--danger);
+        }
+        
+        .action-button.delete:hover {
+            background-color: #c1121f;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-btn {
+                justify-content: center;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> Fanlar bo'yicha Testlar</h1>
+            <p class="subtitle">O'z bilimingizni sinab ko'ring va yangi bilimlar oling</p>
+        </header>
+        
+        <div class="nav-buttons">
+            <button class="nav-btn active" data-section="subjects">
+                <i class="fas fa-book-open"></i> Fanlar
+            </button>
+            <button class="nav-btn" data-section="test">
+                <i class="fas fa-question-circle"></i> Test
+            </button>
+            <button class="nav-btn" data-section="results">
+                <i class="fas fa-chart-bar"></i> Natijalar
+            </button>
+            <button class="nav-btn" data-section="admin">
+                <i class="fas fa-cog"></i> Boshqaruv
+            </button>
+        </div>
+        
+        <!-- Fanlar bo'limi -->
+        <section id="subjects" class="app-section active-section">
+            <h2>Testni boshlash uchun fanni tanlang</h2>
+            <p>Quyidagi fanlardan birini tanlang va testni boshlang. Har bir test 10 ta savoldan iborat.</p>
+            
+            <div class="subject-grid">
+                <!-- Fanlar kartalari JavaScript orqali yuklanadi -->
+            </div>
+        </section>
+        
+        <!-- Test bo'limi -->
+        <section id="test" class="app-section">
+            <div class="question-header">
+                <div class="question-number">Savol <span id="current-question">1</span>/<span id="total-questions">10</span></div>
+                <div class="timer"><i class="fas fa-clock"></i> Vaqt: <span id="time">10:00</span></div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text">
+                    Savol matni bu yerda ko'rinadi...
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- Variantlar JavaScript orqali yuklanadi -->
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-button" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Oldingi
+                </button>
+                <button class="nav-button" id="next-btn">
+                    Keyingi <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-button" id="finish-btn" style="background-color: var(--accent);">
+                    <i class="fas fa-flag-checkered"></i> Testni Yakunlash
+                </button>
+            </div>
+        </section>
+        
+        <!-- Natijalar bo'limi -->
+        <section id="results" class="app-section">
+            <div class="results-container">
+                <h2>Test Natijalari</h2>
+                <p>Oxirgi test natijalaringiz</p>
+                
+                <div id="results-content">
+                    <!-- Natijalar JavaScript orqali yuklanadi -->
+                    <div class="no-results" style="text-align: center; padding: 40px 20px;">
+                        <i class="fas fa-clipboard-list" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666;">Hali test topshirmagansiz</h3>
+                        <p style="color: #888;">Test natijalaringizni ko'rish uchun avval testni topshiring.</p>
+                        <button class="action-button" id="go-to-subjects-btn" style="margin-top: 20px;">
+                            <i class="fas fa-book-open"></i> Fanlar bo'limiga o'tish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Boshqaruv bo'limi -->
+        <section id="admin" class="app-section">
+            <h2>Testlarni Boshqarish</h2>
+            <p>Bu yerda yangi testlar qo'shishingiz yoki mavjud testlarni o'zgartirishingiz mumkin.</p>
+            
+            <div class="admin-panel">
+                <div class="form-group">
+                    <label for="subject-select">Fanni tanlang:</label>
+                    <select id="subject-select">
+                        <option value="math">Matematika</option>
+                        <option value="physics">Fizika</option>
+                        <option value="chemistry">Kimyo</option>
+                        <option value="biology">Biologiya</option>
+                        <option value="history">Tarix</option>
+                        <option value="geography">Geografiya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="question-text-input">Savol matni:</label>
+                    <textarea id="question-text-input" placeholder="Savol matnini kiriting..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Variantlar:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                        <input type="text" id="option-a" placeholder="A variant" style="margin-bottom: 0;">
+                        <input type="text" id="option-b" placeholder="B variant" style="margin-bottom: 0;">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <input type="text" id="option-c" placeholder="C variant" style="margin-bottom: 0;">
+                        <input type="text" id="option-d" placeholder="D variant" style="margin-bottom: 0;">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correct-answer">To'g'ri javob:</label>
+                    <select id="correct-answer">
+                        <option value="a">A variant</option>
+                        <option value="b">B variant</option>
+                        <option value="c">C variant</option>
+                        <option value="d">D variant</option>
+                    </select>
+                </div>
+                
+                <button class="action-button" id="add-question-btn">
+                    <i class="fas fa-plus"></i> Savol qo'shish
+                </button>
+                <button class="action-button" id="reset-questions-btn" style="background-color: var(--warning);">
+                    <i class="fas fa-redo"></i> Testlarni tiklash
+                </button>
+                <button class="action-button delete" id="clear-all-btn">
+                    <i class="fas fa-trash"></i> Barcha testlarni o'chirish
+                </button>
+                
+                <div id="questions-list" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #dee2e6;">
+                    <h3>Mavjud savollar ro'yxati</h3>
+                    <div id="questions-container">
+                        <!-- Mavjud savollar ro'yxati -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2023 Fanlar bo'yicha Testlar. Barcha huquqlar himoyalangan.</p>
+            <p>Dastur: JavaScript, HTML, CSS | Muallif: Test Ilovasi</p>
+        </footer>
+    </div>
+
+    <script>
+        // Ilova holati (state)
+        const appState = {
+            currentSection: 'subjects',
+            currentSubject: null,
+            currentQuestionIndex: 0,
+            userAnswers: [],
+            testStarted: false,
+            timer: null,
+            timeLeft: 600, // 10 daqiqa = 600 soniya
+            testCompleted: false
+        };
+
+        // Test ma'lumotlari
+        const testData = {
+            subjects: [
+                { id: 'math', name: 'Matematika', icon: 'fas fa-calculator', color: '#4361ee', description: 'Algebra, geometriya va hisob-kitoblar' },
+                { id: 'physics', name: 'Fizika', icon: 'fas fa-atom', color: '#3a0ca3', description: 'Mexanika, optika, elektrodinamika' },
+                { id: 'chemistry', name: 'Kimyo', icon: 'fas fa-flask', color: '#4cc9f0', description: 'Moddalar, reaksiyalar, formulalar' },
+                { id: 'biology', name: 'Biologiya', icon: 'fas fa-dna', color: '#2a9d8f', description: 'Organizmlar, genetika, evolyutsiya' },
+                { id: 'history', name: 'Tarix', name: 'Tarix', icon: 'fas fa-landmark', color: '#e76f51', description: 'Dunyo tarixi, madaniyat, voqealar' },
+                { id: 'geography', name: 'Geografiya', icon: 'fas fa-globe-americas', color: '#f8961e', description: 'Mamlakatlar, iqlim, tabiiy resurslar' }
+            ],
+            questions: {
+                math: [
+                    {
+                        question: "2x + 5 = 15 tenglamaning yechimi nimaga teng?",
+                        options: ["x = 5", "x = 7", "x = 10", "x = 15"],
+                        correctAnswer: "a"
+                    },
+                    {
+                        question: "Aylananing radiusi 7 sm bo'lsa, uning yuzi qancha? (π = 22/7)",
+                        options: ["154 sm²", "44 sm²", "88 sm²", "196 sm²"],
+                        correctAnswer: "a"
+                    },
+                    {
+                        question: "15, 25, 35, ... ketma-ketlikdagi keyingi son qaysi?",
+                        options: ["40", "45", "50", "55"],
+                        correctAnswer: "b"
+                    }
+                ],
+                physics: [
+                    {
+                        question: "Nyutonning qaysi qonuni harakatning sababi kuch ekanligini ta'kidlaydi?",
+                        options: ["Birinchi qonun", "Ikkinchi qonun", "Uchinchi qonun", "Universal tortishish qonuni"],
+                        correctAnswer: "b"
+                    },
+                    {
+                        question: "Avtomobil 2 soatda 120 km yo'l bosdi. Uning o'rtacha tezligi qancha?",
+                        options: ["40 km/soat", "60 km/soat", "80 km/soat", "100 km/soat"],
+                        correctAnswer: "b"
+                    }
+                ],
+                chemistry: [
+                    {
+                        question: "Suvning kimyoviy formulasi qanday?",
+                        options: ["H₂O", "CO₂", "NaCl", "O₂"],
+                        correctAnswer: "a"
+                    },
+                    {
+                        question: "Periodik sistemasining qaysi guruhida halogenlar joylashgan?",
+                        options: ["1-guruh", "7-guruh", "8-guruh", "17-guruh"],
+                        correctAnswer: "d"
+                    }
+                ],
+                biology: [
+                    {
+                        question: "O'simliklar qanday jarayon orqali o'z oziq-ovqatini tayyorlaydi?",
+                        options: ["Fotosintez", "Nafas olish", "Transpiratsiya", "Osmos"],
+                        correctAnswer: "a"
+                    }
+                ],
+                history: [
+                    {
+                        question: "O'zbekiston mustaqillikka qachon erishdi?",
+                        options: ["1990 yil", "1991 yil", "1992 yil", "1993 yil"],
+                        correctAnswer: "b"
+                    }
+                ],
+                geography: [
+                    {
+                        question: "Yerning eng issiq qit'asi qaysi?",
+                        options: ["Afrika", "Antarktida", "Avstraliya", "Osiyo"],
+                        correctAnswer: "a"
+                    }
+                ]
+            }
+        };
+
+        // Sahifalarni boshqarish
+        function switchSection(sectionId) {
+            // Faol tugmani o'zgartirish
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.section === sectionId) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Faol bo'limni o'zgartirish
+            document.querySelectorAll('.app-section').forEach(section => {
+                section.classList.remove('active-section');
+                if (section.id === sectionId) {
+                    section.classList.add('active-section');
+                }
+            });
+            
+            appState.currentSection = sectionId;
+            
+            // Agar test bo'limiga o'tilsa va test boshlangan bo'lsa
+            if (sectionId === 'test' && appState.testStarted) {
+                updateTestUI();
+            }
+            
+            // Agar natijalar bo'limiga o'tilsa va test tugagan bo'lsa
+            if (sectionId === 'results' && appState.testCompleted) {
+                showResults();
+            }
+        }
+
+        // Fanlar kartalarini yuklash
+        function loadSubjectCards() {
+            const container = document.querySelector('.subject-grid');
+            container.innerHTML = '';
+            
+            testData.subjects.forEach(subject => {
+                const questionCount = testData.questions[subject.id] ? testData.questions[subject.id].length : 0;
+                
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.innerHTML = `
+                    <div class="subject-icon">
+                        <i class="${subject.icon}" style="color: ${subject.color};"></i>
+                    </div>
+                    <h3 class="subject-title">${subject.name}</h3>
+                    <p class="subject-info">${subject.description}</p>
+                    <p class="subject-info"><strong>${questionCount} ta savol</strong></p>
+                    <button class="start-btn" data-subject="${subject.id}">
+                        Testni boshlash <i class="fas fa-play-circle"></i>
+                    </button>
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            // Testni boshlash tugmalariga hodisa qo'shish
+            document.querySelectorAll('.start-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    startTest(this.dataset.subject);
+                });
+            });
+        }
+
+        // Testni boshlash
+        function startTest(subjectId) {
+            appState.currentSubject = subjectId;
+            appState.currentQuestionIndex = 0;
+            appState.userAnswers = [];
+            appState.testStarted = true;
+            appState.timeLeft = 600; // 10 daqiqa
+            appState.testCompleted = false;
+            
+            // Taymerni boshlash
+            startTimer();
+            
+            // Test bo'limiga o'tish
+            switchSection('test');
+        }
+
+        // Taymerni boshlash
+        function startTimer() {
+            // Avvalgi taymerni to'xtatish
+            if (appState.timer) {
+                clearInterval(appState.timer);
+            }
+            
+            // Yangi taymer
+            appState.timer = setInterval(() => {
+                appState.timeLeft--;
+                
+                // Vaqtni formatlash
+                const minutes = Math.floor(appState.timeLeft / 60);
+                const seconds = appState.timeLeft % 60;
+                document.getElementById('time').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Vaqt tugasa
+                if (appState.timeLeft <= 0) {
+                    clearInterval(appState.timer);
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        // Test UI ni yangilash
+        function updateTestUI() {
+            if (!appState.currentSubject || !appState.testStarted) return;
+            
+            const questions = testData.questions[appState.currentSubject];
+            if (!questions || questions.length === 0) return;
+            
+            const currentQuestion = questions[appState.currentQuestionIndex];
+            
+            // Savol raqami va umumiy savollar soni
+            document.getElementById('current-question').textContent = appState.currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = questions.length;
+            
+            // Progress bari
+            const progressPercent = ((appState.currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+            
+            // Savol matni
+            document.getElementById('question-text').textContent = currentQuestion.question;
+            
+            // Variantlar
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            const optionLetters = ['a', 'b', 'c', 'd'];
+            
+            optionLetters.forEach((letter, index) => {
+                if (currentQuestion.options[index]) {
+                    const option = document.createElement('div');
+                    option.className = 'option';
+                    option.dataset.option = letter;
+                    
+                    // Agar oldin javob berilgan bo'lsa
+                    if (appState.userAnswers[appState.currentQuestionIndex] === letter) {
+                        option.classList.add('selected');
+                    }
+                    
+                    option.innerHTML = `
+                        <div class="option-letter">${letter.toUpperCase()}</div>
+                        <div class="option-text">${currentQuestion.options[index]}</div>
+                    `;
+                    
+                    option.addEventListener('click', () => selectOption(letter));
+                    optionsContainer.appendChild(option);
+                }
+            });
+            
+            // Tugmalarni yangilash
+            document.getElementById('prev-btn').disabled = appState.currentQuestionIndex === 0;
+            document.getElementById('next-btn').disabled = appState.currentQuestionIndex === questions.length - 1;
+        }
+
+        // Variantni tanlash
+        function selectOption(optionLetter) {
+            // Barcha variantlardan tanlangan klassini olib tashlash
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Tanlangan variantga klass qo'shish
+            document.querySelector(`.option[data-option="${optionLetter}"]`).classList.add('selected');
+            
+            // Javobni saqlash
+            appState.userAnswers[appState.currentQuestionIndex] = optionLetter;
+        }
+
+        // Keyingi savolga o'tish
+        function nextQuestion() {
+            const questions = testData.questions[appState.currentSubject];
+            if (appState.currentQuestionIndex < questions.length - 1) {
+                appState.currentQuestionIndex++;
+                updateTestUI();
+            }
+        }
+
+        // Oldingi savolga qaytish
+        function prevQuestion() {
+            if (appState.currentQuestionIndex > 0) {
+                appState.currentQuestionIndex--;
+                updateTestUI();
+            }
+        }
+
+        // Testni yakunlash
+        function finishTest() {
+            clearInterval(appState.timer);
+            appState.testCompleted = true;
+            
+            // Natijalarni hisoblash
+            const questions = testData.questions[appState.currentSubject];
+            let correctCount = 0;
+            
+            for (let i = 0; i < questions.length; i++) {
+                if (appState.userAnswers[i] === questions[i].correctAnswer) {
+                    correctCount++;
+                }
+            }
+            
+            // Natijalarni saqlash
+            const result = {
+                subject: appState.currentSubject,
+                subjectName: testData.subjects.find(s => s.id === appState.currentSubject).name,
+                date: new Date().toLocaleDateString('uz-UZ'),
+                time: new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' }),
+                totalQuestions: questions.length,
+                correctAnswers: correctCount,
+                score: Math.round((correctCount / questions.length) * 100),
+                timeSpent: formatTime(600 - appState.timeLeft)
+            };
+            
+            // LocalStorage ga saqlash
+            saveResultToLocalStorage(result);
+            
+            // Natijalar bo'limiga o'tish
+            switchSection('results');
+        }
+
+        // Vaqtni formatlash
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Natijalarni LocalStorage ga saqlash
+        function saveResultToLocalStorage(result) {
+            let results = JSON.parse(localStorage.getItem('testResults') || '[]');
+            results.unshift(result); // Yangi natijani boshiga qo'shish
+            localStorage.setItem('testResults', JSON.stringify(results));
+        }
+
+        // Natijalarni ko'rsatish
+        function showResults() {
+            const resultsContent = document.getElementById('results-content');
+            const results = JSON.parse(localStorage.getItem('testResults') || '[]');
+            
+            if (results.length === 0) {
+                resultsContent.innerHTML = `
+                    <div class="no-results" style="text-align: center; padding: 40px 20px;">
+                        <i class="fas fa-clipboard-list" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666;">Hali test topshirmagansiz</h3>
+                        <p style="color: #888;">Test natijalaringizni ko'rish uchun avval testni topshiring.</p>
+                        <button class="action-button" id="go-to-subjects-btn" style="margin-top: 20px;">
+                            <i class="fas fa-book-open"></i> Fanlar bo'limiga o'tish
+                        </button>
+                    </div>
+                `;
+                
+                document.getElementById('go-to-subjects-btn').addEventListener('click', () => {
+                    switchSection('subjects');
+                });
+                
+                return;
+            }
+            
+            // Oxirgi natijani ko'rsatish
+            const latestResult = results[0];
+            
+            let message = "";
+            let messageColor = "";
+            
+            if (latestResult.score >= 90) {
+                message = "A'lo! Juda zo'r natija!";
+                messageColor = "var(--success)";
+            } else if (latestResult.score >= 70) {
+                message = "Yaxshi! Yaxshi bilasiz!";
+                messageColor = "var(--primary)";
+            } else if (latestResult.score >= 50) {
+                message = "Qoniqarli! Yana bir oz o'qishingiz kerak.";
+                messageColor = "var(--warning)";
+            } else {
+                message = "Qoniqarsiz. Ko'proq o'qish kerak.";
+                messageColor = "var(--danger)";
+            }
+            
+            resultsContent.innerHTML = `
+                <div class="results-score">${latestResult.score}%</div>
+                <div class="results-message" style="color: ${messageColor}">${message}</div>
+                
+                <div class="results-details">
+                    <div class="result-item">
+                        <span>Fan:</span>
+                        <span><strong>${latestResult.subjectName}</strong></span>
+                    </div>
+                    <div class="result-item">
+                        <span>Sana va vaqt:</span>
+                        <span>${latestResult.date} ${latestResult.time}</span>
+                    </div>
+                    <div class="result-item">
+                        <span>To'g'ri javoblar:</span>
+                        <span>${latestResult.correctAnswers} / ${latestResult.totalQuestions}</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Sarflangan vaqt:</span>
+                        <span>${latestResult.timeSpent}</span>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 40px; margin-bottom: 20px;">Oldingi natijalar</h3>
+                <div id="previous-results">
+                    ${results.slice(1, 6).map((result, index) => `
+                        <div class="result-item">
+                            <span>${result.subjectName} - ${result.date}</span>
+                            <span><strong>${result.score}%</strong> (${result.correctAnswers}/${result.totalQuestions})</span>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <button class="action-button" id="retake-test-btn" style="margin-top: 30px;">
+                    <i class="fas fa-redo"></i> Testni qayta topshirish
+                </button>
+            `;
+            
+            // Testni qayta topshirish tugmasi
+            document.getElementById('retake-test-btn').addEventListener('click', () => {
+                startTest(latestResult.subject);
+            });
+        }
+
+        // Boshqaruv bo'limi funksiyalari
+        function initializeAdminPanel() {
+            // Savol qo'shish
+            document.getElementById('add-question-btn').addEventListener('click', addQuestion);
+            
+            // Testlarni tiklash
+            document.getElementById('reset-questions-btn').addEventListener('click', resetQuestions);
+            
+            // Barcha testlarni o'chirish
+            document.getElementById('clear-all-btn').addEventListener('click', clearAllQuestions);
+            
+            // Fan tanlanganda savollarni ko'rsatish
+            document.getElementById('subject-select').addEventListener('change', showQuestionsForSubject);
+            
+            // Dastlabki savollarni ko'rsatish
+            showQuestionsForSubject();
+        }
+
+        // Savol qo'shish
+        function addQuestion() {
+            const subject = document.getElementById('subject-select').value;
+            const questionText = document.getElementById('question-text-input').value.trim();
+            const optionA = document.getElementById('option-a').value.trim();
+            const optionB = document.getElementById('option-b').value.trim();
+            const optionC = document.getElementById('option-c').value.trim();
+            const optionD = document.getElementById('option-d').value.trim();
+            const correctAnswer = document.getElementById('correct-answer').value;
+            
+            // Validatsiya
+            if (!questionText || !optionA || !optionB || !optionC || !optionD) {
+                alert("Iltimos, barcha maydonlarni to'ldiring!");
+                return;
+            }
+            
+            // Yangi savol
+            const newQuestion = {
+                question: questionText,
+                options: [optionA, optionB, optionC, optionD],
+                correctAnswer: correctAnswer
+            };
+            
+            // Test ma'lumotlariga qo'shish
+            if (!testData.questions[subject]) {
+                testData.questions[subject] = [];
+            }
+            
+            testData.questions[subject].push(newQuestion);
+            
+            // LocalStorage ga saqlash
+            localStorage.setItem('testData', JSON.stringify(testData));
+            
+            // Formani tozalash
+            document.getElementById('question-text-input').value = '';
+            document.getElementById('option-a').value = '';
+            document.getElementById('option-b').value = '';
+            document.getElementById('option-c').value = '';
+            document.getElementById('option-d').value = '';
+            
+            // Savollar ro'yxatini yangilash
+            showQuestionsForSubject();
+            
+            // Fanlar kartalarini yangilash
+            loadSubjectCards();
+            
+            alert("Savol muvaffaqiyatli qo'shildi!");
+        }
+
+        // Fan bo'yicha savollarni ko'rsatish
+        function showQuestionsForSubject() {
+            const subject = document.getElementById('subject-select').value;
+            const questions = testData.questions[subject] || [];
+            const container = document.getElementById('questions-container');
+            
+            if (questions.length === 0) {
+                container.innerHTML = `<p style="color: #666; font-style: italic;">Bu fan bo'yicha hali savollar qo'shilmagan.</p>`;
+                return;
+            }
+            
+            container.innerHTML = questions.map((q, index) => `
+                <div class="question-item" style="background-color: #f8f9fa; padding: 15px; margin-bottom: 15px; border-radius: 8px; border-left: 4px solid var(--primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h4 style="margin-bottom: 10px;">${index + 1}. ${q.question}</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <div><strong>A:</strong> ${q.options[0]}</div>
+                                <div><strong>B:</strong> ${q.options[1]}</div>
+                                <div><strong>C:</strong> ${q.options[2]}</div>
+                                <div><strong>D:</strong> ${q.options[3]}</div>
+                            </div>
+                            <div><strong>To'g'ri javob:</strong> ${q.correctAnswer.toUpperCase()} variant</div>
+                        </div>
+                        <button class="action-button delete" style="padding: 8px 12px; font-size: 0.9rem;" onclick="deleteQuestion('${subject}', ${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Savolni o'chirish
+        function deleteQuestion(subject, index) {
+            if (confirm("Bu savolni o'chirishni istaysizmi?")) {
+                testData.questions[subject].splice(index, 1);
+                localStorage.setItem('testData', JSON.stringify(testData));
+                showQuestionsForSubject();
+                loadSubjectCards();
+            }
+        }
+
+        // Testlarni tiklash (default holatga qaytarish)
+        function resetQuestions() {
+            if (confirm("Barcha testlarni asl holatiga qaytarishni istaysizmi? Bu siz qo'shgan barcha savollarni o'chiradi.")) {
+                // Default test ma'lumotlarini yuklash
+                const defaultTestData = {
+                    math: [
+                        {
+                            question: "2x + 5 = 15 tenglamaning yechimi nimaga teng?",
+                            options: ["x = 5", "x = 7", "x = 10", "x = 15"],
+                            correctAnswer: "a"
+                        },
+                        {
+                            question: "Aylananing radiusi 7 sm bo'lsa, uning yuzi qancha? (π = 22/7)",
+                            options: ["154 sm²", "44 sm²", "88 sm²", "196 sm²"],
+                            correctAnswer: "a"
+                        },
+                        {
+                            question: "15, 25, 35, ... ketma-ketlikdagi keyingi son qaysi?",
+                            options: ["40", "45", "50", "55"],
+                            correctAnswer: "b"
+                        }
+                    ],
+                    physics: [
+                        {
+                            question: "Nyutonning qaysi qonuni harakatning sababi kuch ekanligini ta'kidlaydi?",
+                            options: ["Birinchi qonun", "Ikkinchi qonun", "Uchinchi qonun", "Universal tortishish qonuni"],
+                            correctAnswer: "b"
+                        }
+                    ],
+                    chemistry: [
+                        {
+                            question: "Suvning kimyoviy formulasi qanday?",
+                            options: ["H₂O", "CO₂", "NaCl", "O₂"],
+                            correctAnswer: "a"
+                        }
+                    ],
+                    biology: [
+                        {
+                            question: "O'simliklar qanday jarayon orqali o'z oziq-ovqatini tayyorlaydi?",
+                            options: ["Fotosintez", "Nafas olish", "Transpiratsiya", "Osmos"],
+                            correctAnswer: "a"
+                        }
+                    ],
+                    history: [
+                        {
+                            question: "O'zbekiston mustaqillikka qachon erishdi?",
+                            options: ["1990 yil", "1991 yil", "1992 yil", "1993 yil"],
+                            correctAnswer: "b"
+                        }
+                    ],
+                    geography: [
+                        {
+                            question: "Yerning eng issiq qit'asi qaysi?",
+                            options: ["Afrika", "Antarktida", "Avstraliya", "Osiyo"],
+                            correctAnswer: "a"
+                        }
+                    ]
+                };
+                
+                testData.questions = defaultTestData;
+                localStorage.setItem('testData', JSON.stringify(testData));
+                showQuestionsForSubject();
+                loadSubjectCards();
+                alert("Testlar muvaffaqiyatli tiklandi!");
+            }
+        }
+
+        // Barcha testlarni o'chirish
+        function clearAllQuestions() {
+            if (confirm("Barcha testlarni o'chirishni istaysizmi? Bu amalni ortga qaytarib bo'lmaydi.")) {
+                testData.questions = {
+                    math: [],
+                    physics: [],
+                    chemistry: [],
+                    biology: [],
+                    history: [],
+                    geography: []
+                };
+                localStorage.setItem('testData', JSON.stringify(testData));
+                showQuestionsForSubject();
+                loadSubjectCards();
+                alert("Barcha testlar o'chirildi!");
+            }
+        }
+
+        // LocalStorage dan test ma'lumotlarini yuklash
+        function loadTestDataFromLocalStorage() {
+            const savedData = localStorage.getItem('testData');
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+                // Faqat questions qismini yangilash, subjects qismini emas
+                testData.questions = parsedData.questions || testData.questions;
+            }
+        }
+
+        // Dasturni ishga tushirish
+        function initializeApp() {
+            // LocalStorage dan ma'lumotlarni yuklash
+            loadTestDataFromLocalStorage();
+            
+            // Nav tugmalariga hodisa qo'shish
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchSection(this.dataset.section);
+                });
+            });
+            
+            // Test bo'limi tugmalariga hodisa qo'shish
+            document.getElementById('next-btn').addEventListener('click', nextQuestion);
+            document.getElementById('prev-btn').addEventListener('click', prevQuestion);
+            document.getElementById('finish-btn').addEventListener('click', finishTest);
+            
+            // Fanlar kartalarini yuklash
+            loadSubjectCards();
+            
+            // Boshqaruv panelini ishga tushirish
+            initializeAdminPanel();
+            
+            // Dastlabki bo'limni ko'rsatish
+            switchSection('subjects');
+        }
+
+        // DOM yuklangandan so'ng dasturni ishga tushirish
+        document.addEventListener('DOMContentLoaded', initializeApp);
+        
+        // Global funksiyalarni eksport qilish (deleteQuestion uchun)
+        window.deleteQuestion = deleteQuestion;
+    </script>
+</body>
+</html>

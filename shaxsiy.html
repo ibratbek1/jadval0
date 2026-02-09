@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portifolio - Loyihalarim</title>
+    <title>Portfolio - Loyihalarim</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   
     <style>
         :root {
             --primary-color: #6c63ff;
@@ -430,7 +431,7 @@
             justify-content: center;
             width: 50px;
             height: 50px;
-            background-color: var(--card-bg);
+            background-color: var(--bg-color);
             color: var(--primary-color);
             border-radius: 50%;
             font-size: 1.3rem;
@@ -569,7 +570,7 @@
     <!-- Header -->
     <header>
         <div class="container header-content">
-            <a href="#" class="logo">Port<span>ifolio</span></a>
+            <a href="#" class="logo">Port<span>folio</span></a>
             
             <button class="mobile-menu-btn" id="mobileMenuBtn">
                 <i class="fas fa-bars"></i>
@@ -582,14 +583,14 @@
                     <li><a href="#about">Men haqimda</a></li>
                     <li><a href="#contact">Bog'lanish</a></li>
                 </ul>
-                
-                <button class="theme-toggle" id="themeToggle">
-                    <i class="fas fa-moon"></i>
-                </button>
             </nav>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
         </div>
     </header>
-
+    
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
@@ -603,7 +604,6 @@
     <section class="projects" id="projects">
         <div class="container">
             <h2 class="section-title">Mening Loyihalarim</h2>
-            
             <div class="projects-grid" id="projectsGrid">
                 <!-- Loyihalar JavaScript orqali qo'shiladi -->
             </div>
@@ -617,7 +617,7 @@
             
             <div class="about-content">
                 <div class="about-img">
-                    <img src="" alt="Profil rasmi" class="profile-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Profil rasmi" class="profile-img">
                 </div>
                 
                 <div class="about-text">
@@ -676,7 +676,7 @@
                 <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
             </div>
             
-            <p class="copyright">&copy; 2023 Portifolio. Barcha huquqlar himoyalangan.</p>
+            <p class="copyright">&copy; 2024 Portfolio. Barcha huquqlar himoyalangan.</p>
         </div>
     </footer>
 
@@ -685,57 +685,57 @@
         const projects = [
             {
                 id: 1,
-                title: "E-commerce Veb Sayt",
-                description: "To'liq funksionalli onlayn do'kon. Foydalanuvchilar mahsulotlarni qidirish, savatga qo'shish va xarid qilish imkoniyatiga ega.",
-                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80",
-                technologies: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
-                demoLink: "#",
-                codeLink: "#"
+                title: "Maktab Dars Jadvali",
+                description: "9-sinf o'quvchilari uchun interaktiv dars jadvali ilovasi.",
+                image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80",
+                technologies: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+                demoLink: "https://ibratbek1.github.io/jadval1/",
+                codeLink: "https://github.com/ibratbek1/dars-jadvali"
             },
             {
                 id: 2,
-                title: "Task Management Ilova",
-                description: "Vazifalarni boshqarish ilovasi. Foydalanuvchilar vazifalar yaratish, tahrirlash va bajarilgan deb belgilash imkoniyatiga ega.",
-                image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1760&q=80",
-                technologies: ["HTML", "CSS", "JavaScript", "Vue.js", "Firebase"],
-                demoLink: "#",
-                codeLink: "#"
+                title: "Maktab Oshxonasi Menyusi",
+                description: "Premium maktab oshxonasi menyusi.",
+                image: "https://images.unsplash.com/photo-1606857521015-7f9fcf423740?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80",
+                technologies: ["HTML", "CSS", "JavaScript", "UI/UX Design"],
+                demoLink: "https://ibratbek1.github.io/maktab-oshxonasi",
+                codeLink: "https://github.com/ibratbek1/maktab-oshxonasi"
             },
             {
                 id: 3,
-                title: "Weather Forecast Ilova",
-                description: "Ob-havo prognozi ilovasi. Foydalanuvchilar har qanday shahar uchun ob-havo ma'lumotlarini ko'rishlari mumkin.",
-                image: "https://images.unsplash.com/photo-1592210454359-9043f067919b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80",
-                technologies: ["HTML", "CSS", "JavaScript", "API", "Bootstrap"],
-                demoLink: "#",
-                codeLink: "#"
+                title: "Online Kutubxona Katalogi",
+                description: "Digital kutubxona katalogi tizimi.",
+                image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=1856&q=80",
+                technologies: ["HTML", "CSS", "JavaScript", "Local Storage", "PDF Viewer"],
+                demoLink: "https://ibratbek1.github.io/library",
+                codeLink: "https://github.com/ibratbek1/library"
             },
             {
                 id: 4,
-                title: "Blog Platformasi",
-                description: "To'liq funksionalli blog platformasi. Foydalanuvchilar maqolalar yozish, tahrirlash va sharhlash imkoniyatiga ega.",
-                image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1772&q=80",
-                technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
-                demoLink: "#",
-                codeLink: "#"
+                title: "O'quvchilar Reyting Baholash Tizimi",
+                description: "O'quvchilarni fanlar bo'yicha baholash va reyting tizimi.",
+                image: "https://images.unsplash.com/photo-1524178234883-043d5c3f3cf4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1771&q=80",
+                technologies: ["HTML", "CSS", "JavaScript", "Data Visualization", "Excel Export"],
+                demoLink: "https://ibratbek1.github.io/reyting-tizimi",
+                codeLink: "https://github.com/ibratbek1/reyting-tizimi"
             },
             {
                 id: 5,
-                title: "Fitness Tracking Ilova",
-                description: "Mashqlarni kuzatish va jismoniy faollikni monitoring qilish ilovasi. Foydalanuvchilar mashqlar rejasini yaratishi mumkin.",
-                image: "https://ibratbek1.github.io/library/",
-                technologies: ["HTML", "CSS", "JavaScript", "React Native", "MongoDB"],
-                demoLink: "#",
-                codeLink: "#"
+                title: "E-commerce Veb Sayt",
+                description: "To'liq funksionalli onlayn do'kon.",
+                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80",
+                technologies: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"],
+                demoLink: "https://ibratbek1.github.io/ecommerce",
+                codeLink: "https://github.com/ibratbek1/ecommerce"
             },
             {
                 id: 6,
-                title: "Music Player Ilova",
-                description: "Zamonaviy va chiroyli musiqiy ilova. Foydalanuvchilar plylistalar yaratishi va sevimli qo'shiqlarini saqlashi mumkin.",
-                image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80",
-                technologies: ["HTML", "CSS", "JavaScript", "Vue.js", "Web Audio API"],
-                demoLink: "#",
-                codeLink: "#"
+                title: "Task Management Ilova",
+                description: "Vazifalarni boshqarish ilovasi.",
+                image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1760&q=80",
+                technologies: ["HTML", "CSS", "JavaScript", "Vue.js", "Firebase", "PWA"],
+                demoLink: "https://ibratbek1.github.io/task-manager",
+                codeLink: "https://github.com/ibratbek1/task-manager"
             }
         ];
 
@@ -743,7 +743,7 @@
         const projectsGrid = document.getElementById('projectsGrid');
         const themeToggle = document.getElementById('themeToggle');
         const themeIcon = themeToggle.querySelector('i');
-        const mobileMenuBtn = document.getElementById('https://ibratbek1.github.io/library/');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mainNav = document.getElementById('mainNav');
         const contactForm = document.getElementById('contactForm');
 
@@ -770,7 +770,7 @@
                         <div class="project-tech">
                             ${techTags}
                         </div>
-                        <div class="project-content">
+                        <div class="project-links">
                             <a href="${project.demoLink}" class="project-link" target="_blank">
                                 <i class="fas fa-external-link-alt"></i> Demo
                             </a>
@@ -800,7 +800,8 @@
         // Mobil menyuni ochib/yopish
         function toggleMobileMenu() {
             mainNav.classList.toggle('active');
-            mobileMenuBtn.querySelector('i').className = mainNav.classList.contains('active') 
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.className = mainNav.classList.contains('active') 
                 ? 'fas fa-times' 
                 : 'fas fa-bars';
         }
@@ -814,7 +815,6 @@
             const message = document.getElementById('message').value;
             
             // Bu yerda formani yuborish logikasi bo'ladi
-            // Hozircha oddiy alert ko'rsatamiz
             alert(`Rahmat, ${name}! Xabaringiz qabul qilindi. Tez orada siz bilan bog'lanamiz.`);
             
             // Formani tozalash
@@ -855,7 +855,8 @@
             document.querySelectorAll('nav ul li a').forEach(link => {
                 link.addEventListener('click', () => {
                     mainNav.classList.remove('active');
-                    mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.className = 'fas fa-bars';
                 });
             });
             
