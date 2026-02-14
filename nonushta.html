@@ -1,422 +1,1116 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Maktab Oshxonasi — Premium Menyu</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Oshxonasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #ff6b35;
+            --color-secondary: #f7931e;
+            --color-success: #4caf50;
+            --color-danger: #e74c3c;
+            --color-info: #3498db;
+            --color-warning: #f39c12;
+            --color-purple: #9b59b6;
+            --color-pink: #e91e63;
+            --color-text: #2c3e50;
+            --color-text-light: #7f8c8d;
+            --color-bg: #fff8f0;
+            --color-white: #ffffff;
+            --color-border: #ffe4d1;
+            --shadow-sm: 0 2px 8px rgba(255, 107, 53, 0.1);
+            --shadow-md: 0 8px 24px rgba(255, 107, 53, 0.15);
+            --shadow-lg: 0 16px 48px rgba(255, 107, 53, 0.2);
+            --font-display: 'Comfortaa', cursive;
+            --font-body: 'Quicksand', sans-serif;
+        }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <style>
-    :root {
-      --primary: #d32f2f;
-      --primary-dark: #b71c1c;
-      --gold: #f9c851;
-      --dark: #1a1a1a;
-      --light: #f8f5f2;
-      --gray: #444;
-    }
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #ffe4d1 0%, #ffd4b8 100%);
+            min-height: 100vh;
+            color: var(--color-text);
+            overflow-x: hidden;
+        }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+        /* Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(247, 147, 30, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(233, 30, 99, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: var(--light);
-      color: var(--dark);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
 
-    /* Background dekor */
-    .bg-pattern {
-      position: fixed;
-      inset: 0;
-      background: 
-        radial-gradient(circle at 20% 30%, rgba(211,47,47,0.07) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(249,200,81,0.08) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: -2;
-    }
+        /* Header */
+        .header {
+            background: var(--color-white);
+            border-radius: 30px;
+            padding: 25px 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.6s ease;
+            border: 3px solid var(--color-border);
+        }
 
-    /* Header */
-    header {
-      height: 100vh;
-      min-height: 700px;
-      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
-                  url('https://images.unsplash.com/photo-1606857521015-7f9fcf423740?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80') center/cover no-repeat;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      position: relative;
-    }
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(4.5rem, 12vw, 9rem);
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-shadow: 0 10px 30px rgba(0,0,0,0.7);
-      margin-bottom: 0.3em;
-      animation: titleReveal 1.8s ease-out;
-    }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
 
-    header .subtitle {
-      font-size: clamp(1.4rem, 4vw, 2.2rem);
-      font-weight: 300;
-      letter-spacing: 6px;
-      opacity: 0.9;
-      margin-bottom: 2.5rem;
-      text-transform: uppercase;
-    }
+        .logo-icon {
+            font-size: 48px;
+            animation: wiggle 2s ease-in-out infinite;
+        }
 
-    .scroll-hint {
-      position: absolute;
-      bottom: 5vh;
-      font-size: 1.1rem;
-      letter-spacing: 3px;
-      opacity: 0.7;
-      animation: bounce 2s infinite;
-    }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
 
-    @keyframes titleReveal {
-      0%   { opacity: 0; transform: translateY(80px) scale(0.92); }
-      60%  { opacity: 0.4; transform: translateY(20px) scale(1.02); }
-      100% { opacity: 1;  transform: translateY(0) scale(1); }
-    }
+        .logo-text h1 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-12px); }
-    }
+        .logo-text p {
+            color: var(--color-text-light);
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-    /* Nav */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: rgba(26,26,26,0.92);
-      backdrop-filter: blur(12px);
-      padding: 1.2rem 5%;
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      transition: all 0.4s;
-    }
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
 
-    nav.scrolled {
-      padding: 0.8rem 5%;
-      box-shadow: 0 6px 25px rgba(0,0,0,0.4);
-    }
+        .balance-card {
+            background: linear-gradient(135deg, var(--color-success), #45a049);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+        }
 
-    .nav-btn {
-      background: transparent;
-      border: 2px solid var(--gold);
-      color: var(--gold);
-      padding: 0.9rem 2.2rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.35s;
-      position: relative;
-      overflow: hidden;
-    }
+        .balance-card .icon {
+            font-size: 28px;
+        }
 
-    .nav-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(249,200,81,0.25), transparent);
-      transform: translateX(-100%);
-      transition: 0.7s;
-    }
+        .balance-info h4 {
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0.9;
+            margin-bottom: 2px;
+        }
 
-    .nav-btn:hover::before {
-      transform: translateX(100%);
-    }
+        .balance-info .amount {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+        }
 
-    .nav-btn:hover,
-    .nav-btn.active {
-      background: var(--gold);
-      color: var(--dark);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(249,200,81,0.35);
-    }
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+        }
 
-    /* Main content */
-    main {
-      padding: 12vh 5% 15vh;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+        }
 
-    h2.section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3.2rem, 8vw, 5.5rem);
-      color: var(--primary);
-      text-align: center;
-      margin: 1em 0 1.5em;
-      position: relative;
-    }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
 
-    h2.section-title::after {
-      content: '';
-      width: 120px;
-      height: 4px;
-      background: var(--gold);
-      position: absolute;
-      bottom: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-radius: 2px;
-    }
+        .btn-success {
+            background: linear-gradient(135deg, var(--color-success), #45a049);
+            color: white;
+        }
 
-    /* Menu grid – masonry + hover effects */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 2.5rem;
-    }
+        .btn-danger {
+            background: linear-gradient(135deg, var(--color-danger), #c0392b);
+            color: white;
+        }
 
-    .menu-card {
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-      transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
-      position: relative;
-    }
+        /* Tab Navigation */
+        .tab-navigation {
+            background: var(--color-white);
+            border-radius: 25px;
+            padding: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+            border: 3px solid var(--color-border);
+            animation: fadeIn 0.6s ease 0.2s backwards;
+        }
 
-    .menu-card:hover {
-      transform: translateY(-18px) scale(1.03);
-      box-shadow: 0 35px 70px rgba(0,0,0,0.22);
-    }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
 
-    .menu-card img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      transition: transform 0.8s ease;
-    }
+        .tab-btn {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 20px;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text-light);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
 
-    .menu-card:hover img {
-      transform: scale(1.12);
-    }
+        .tab-btn:hover {
+            background: var(--color-bg);
+        }
 
-    .card-content {
-      padding: 2rem 1.8rem;
-    }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
 
-    .dish-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.9rem;
-      margin-bottom: 0.6rem;
-      color: var(--dark);
-    }
+        .tab-icon {
+            font-size: 24px;
+        }
 
-    .description {
-      color: #555;
-      font-size: 1.05rem;
-      margin-bottom: 1.2rem;
-      line-height: 1.7;
-    }
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
 
-    .price {
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--primary);
-      display: inline-block;
-      background: rgba(211,47,47,0.08);
-      padding: 0.4rem 1.2rem;
-      border-radius: 50px;
-    }
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
 
-    .badge {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: var(--gold);
-      color: var(--dark);
-      padding: 0.5rem 1.1rem;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-      transform: rotate(8deg);
-    }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    /* Footer */
-    footer {
-      background: var(--dark);
-      color: white;
-      text-align: center;
-      padding: 4rem 2rem 2rem;
-      font-size: 0.95rem;
-    }
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
 
-    @media (max-width: 768px) {
-      header h1       { font-size: 5.5rem; }
-      .menu-grid      { grid-template-columns: 1fr; }
-      nav             { flex-wrap: wrap; gap: 1rem; padding: 1rem 3%; }
-      .nav-btn        { padding: 0.8rem 1.6rem; font-size: 0.95rem; }
-    }
-  </style>
+        .menu-card {
+            background: var(--color-white);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 3px solid var(--color-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: scaleIn 0.5s ease backwards;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .menu-card:nth-child(1) { animation-delay: 0.1s; }
+        .menu-card:nth-child(2) { animation-delay: 0.15s; }
+        .menu-card:nth-child(3) { animation-delay: 0.2s; }
+        .menu-card:nth-child(4) { animation-delay: 0.25s; }
+        .menu-card:nth-child(5) { animation-delay: 0.3s; }
+        .menu-card:nth-child(6) { animation-delay: 0.35s; }
+        .menu-card:nth-child(7) { animation-delay: 0.4s; }
+        .menu-card:nth-child(8) { animation-delay: 0.45s; }
+        .menu-card:nth-child(9) { animation-delay: 0.5s; }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge-new {
+            background: linear-gradient(135deg, var(--color-success), #45a049);
+        }
+
+        .badge-popular {
+            background: linear-gradient(135deg, var(--color-danger), #c0392b);
+        }
+
+        .badge-healthy {
+            background: linear-gradient(135deg, var(--color-info), #2980b9);
+        }
+
+        .menu-content {
+            padding: 25px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .menu-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .menu-price {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .menu-description {
+            color: var(--color-text-light);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .nutrition-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: var(--color-bg);
+            border-radius: 15px;
+        }
+
+        .nutrition-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .nutrition-value {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .nutrition-label {
+            font-size: 11px;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .menu-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-bg);
+            padding: 8px 12px;
+            border-radius: 50px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--color-primary);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .quantity-display {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Cart */
+        .cart-wrapper {
+            background: var(--color-white);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--color-border);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--color-border);
+        }
+
+        .cart-title {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-items {
+            margin-bottom: 25px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: var(--color-bg);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            border: 2px solid var(--color-border);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-danger);
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-summary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .summary-row.total {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            padding-top: 15px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            margin-top: 10px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-icon {
+            font-size: 120px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .empty-title {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 15px;
+        }
+
+        .empty-text {
+            font-size: 18px;
+            color: var(--color-text-light);
+            margin-bottom: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .logo-icon {
+                font-size: 40px;
+            }
+
+            .logo-text h1 {
+                font-size: 24px;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .tab-navigation {
+                flex-direction: column;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cart-item-actions {
+                align-items: center;
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🍽️</div>
+                <div class="logo-text">
+                    <h1>Maktab Oshxonasi</h1>
+                    <p>Mazali va sog'lom ovqatlar</p>
+                </div>
+            </div>
 
-<div class="bg-pattern"></div>
-
-<header>
-  <h1>MAKTAB OSHXONASI</h1>
-  <div class="subtitle">Taomlar — sevgi bilan tayyorlanadi</div>
-  <div class="scroll-hint">Pastga suring ↓</div>
-</header>
-
-<nav id="main-nav">
-  <button class="nav-btn active" data-target="nonushta">Nonushta</button>
-  <button class="nav-btn" data-target="tushlik">Tushlik</button>
-  <button class="nav-btn" data-target="kechki">Kechki ovqat</button>
-  <button class="nav-btn" data-target="ichimliklar">Ichimliklar</button>
-</nav>
-
-<main>
-
-  <section id="nonushta" class="menu-section active">
-    <h2 class="section-title">Nonushta</h2>
-    <div class="menu-grid">
-
-      <div class="menu-card">
-        <div class="badge">Hit!</div>
-        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=80" alt="Qaymoq non">
-        <div class="card-content">
-          <h3 class="dish-name">Qaymoqli tandir non</h3>
-          <p class="description">Issiq tandir non, tabiiy qaymoq va sariyog‘ bilan</p>
-          <div class="price">8 000 so‘m</div>
+            <div class="header-actions">
+                <div class="balance-card">
+                    <div class="icon">💰</div>
+                    <div class="balance-info">
+                        <h4>Balans</h4>
+                        <div class="amount" id="userBalance">50,000 so'm</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="showTab('cart')">
+                    🛒 Savat (<span id="cartCount">0</span>)
+                </button>
+            </div>
         </div>
-      </div>
 
-      <div class="menu-card">
-        <img src="1_1650567546.jpg" alt="Omlet">
-        <div class="card-content">
-          <h3 class="dish-name">Sabzavotli omlet</h3>
-          <p class="description">Pomidor, qalampir, piyoz, pishloq va yangi ko‘katlar</p>
-          <div class="price">12 000 so‘m</div>
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="showTab('menu')">
+                <span class="tab-icon">🍕</span>
+                <span>Menyu</span>
+            </button>
+            <button class="tab-btn" onclick="showTab('cart')">
+                <span class="tab-icon">🛒</span>
+                <span>Savat</span>
+            </button>
         </div>
-      </div>
 
-      <div class="menu-card">
-        <img src="2.jpg" alt="Choy">
-        <div class="card-content">
-          <h3 class="dish-name">O‘zbek choyi + non + murabbo</h3>
-          <p class="description">An’anaviy choynakda pishirilgan choy</p>
-          <div class="price">6 500 so‘m</div>
+        <!-- Menu Section -->
+        <div class="content-section active" id="menuSection">
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be loaded here -->
+            </div>
         </div>
-      </div>
 
+        <!-- Cart Section -->
+        <div class="content-section" id="cartSection">
+            <div class="cart-wrapper">
+                <div class="cart-header">
+                    <h2 class="cart-title">
+                        <span>🛒</span>
+                        Savatingiz
+                    </h2>
+                    <button class="btn btn-danger" onclick="clearCart()">
+                        🗑️ Tozalash
+                    </button>
+                </div>
+
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+
+                <div id="cartSummarySection" style="display: none;">
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Mahsulotlar:</span>
+                            <span id="subtotal">0 so'm</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Xizmat haq:</span>
+                            <span>1,000 so'm</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Jami:</span>
+                            <span id="totalAmount">0 so'm</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success" onclick="placeOrder()" style="width: 100%; justify-content: center; font-size: 18px;">
+                        ✅ Buyurtma berish
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-  </section>
 
+    <script>
+        // Data
+        let userBalance = 50000;
+        let cart = [];
 
-  <section id="tushlik" class="menu-section">
-    <h2 class="section-title">Tushlik</h2>
-    <div class="menu-grid">
+        const menuItems = [
+            {
+                id: 1,
+                name: 'Osh',
+                description: 'An\'anaviy o\'zbek oshi, go\'sht va sabzavotlar bilan',
+                price: 12000,
+                icon: '🍚',
+                badge: 'popular',
+                calories: 450,
+                protein: 25,
+                carbs: 55
+            },
+            {
+                id: 2,
+                name: 'Lag\'mon',
+                description: 'Qo\'l bilan cho\'zilgan xamir, go\'sht va sabzavotlar',
+                price: 15000,
+                icon: '🍜',
+                badge: 'new',
+                calories: 520,
+                protein: 28,
+                carbs: 62
+            },
+            {
+                id: 3,
+                name: 'Manti',
+                description: 'Bug\'da pishirilgan manti, qiyma go\'sht bilan',
+                price: 10000,
+                icon: '🥟',
+                badge: 'popular',
+                calories: 380,
+                protein: 22,
+                carbs: 48
+            },
+            {
+                id: 4,
+                name: 'Somsa',
+                description: 'Tandirda pishirilgan somsa, go\'sht yoki sabzavot',
+                price: 5000,
+                icon: '🥐',
+                badge: null,
+                calories: 320,
+                protein: 15,
+                carbs: 42
+            },
+            {
+                id: 5,
+                name: 'Salat',
+                description: 'Yangi sabzavotlardan tayyorlangan salat',
+                price: 8000,
+                icon: '🥗',
+                badge: 'healthy',
+                calories: 120,
+                protein: 5,
+                carbs: 18
+            },
+            {
+                id: 6,
+                name: 'Shashlik',
+                description: 'Cho\'g\'da pishirilgan mol go\'shti shashlik',
+                price: 18000,
+                icon: '🍖',
+                badge: 'popular',
+                calories: 480,
+                protein: 35,
+                carbs: 8
+            },
+            {
+                id: 7,
+                name: 'Chuchvara',
+                description: 'Sho\'rva bilan chuchvara, qiyma go\'sht to\'ldirg\'ich',
+                price: 11000,
+                icon: '🍲',
+                badge: null,
+                calories: 350,
+                protein: 20,
+                carbs: 45
+            },
+            {
+                id: 8,
+                name: 'Non va choy',
+                description: 'Issiq non va aromatli qora choy',
+                price: 3000,
+                icon: '☕',
+                badge: null,
+                calories: 180,
+                protein: 4,
+                carbs: 38
+            },
+            {
+                id: 9,
+                name: 'Meva sharbati',
+                description: 'Tabiiy mevalardan tayyorlangan sharbat',
+                price: 6000,
+                icon: '🥤',
+                badge: 'healthy',
+                calories: 150,
+                protein: 1,
+                carbs: 35
+            }
+        ];
 
-      <div class="menu-card">
-        <div class="badge">Osh</div>
-        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80" alt="Palov">
-        <div class="card-content">
-          <h3 class="dish-name">Farg‘ona palovi</h3>
-          <p class="description">Go‘sht, sabzi, guruch va ziravorlarning mukammal uyg‘unligi</p>
-          <div class="price">28 000 so‘m</div>
-        </div>
-      </div>
+        // Load menu
+        function loadMenu() {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = menuItems.map((item, index) => `
+                <div class="menu-card">
+                    <div class="menu-image">
+                        ${item.icon}
+                        ${item.badge ? `<div class="badge badge-${item.badge}">${getBadgeText(item.badge)}</div>` : ''}
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">${item.name}</h3>
+                            <div class="menu-price">${formatPrice(item.price)}</div>
+                        </div>
+                        <p class="menu-description">${item.description}</p>
+                        <div class="nutrition-info">
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">${item.calories}</div>
+                                <div class="nutrition-label">Kaloriya</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">${item.protein}g</div>
+                                <div class="nutrition-label">Oqsil</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">${item.carbs}g</div>
+                                <div class="nutrition-label">Uglerod</div>
+                            </div>
+                        </div>
+                        <div class="menu-actions">
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">−</button>
+                                <span class="quantity-display" id="qty-${item.id}">0</span>
+                                <button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart(${item.id})">
+                                🛒 Savatga
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-      <div class="menu-card">
-        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Sho‘rva">
-        <div class="card-content">
-          <h3 class="dish-name">Go‘shtli sho‘rva</h3>
-          <p class="description">Uy qo‘y go‘shti, kartoshka, sabzavotlar bilan</p>
-          <div class="price">18 000 so‘m</div>
-        </div>
-      </div>
+        function getBadgeText(badge) {
+            const badges = {
+                'new': 'Yangi',
+                'popular': 'Ommabop',
+                'healthy': 'Sog\'lom'
+            };
+            return badges[badge] || badge;
+        }
 
-    </div>
-  </section>
+        function formatPrice(price) {
+            return new Intl.NumberFormat('uz-UZ').format(price) + ' so\'m';
+        }
 
+        // Quantity management
+        const quantities = {};
 
-  <section id="kechki" class="menu-section">
-    <h2 class="section-title">Kechki ovqat</h2>
-    <div class="menu-grid">
-      <!-- Siz xohlagancha card qo‘shishingiz mumkin -->
-      <div class="menu-card">
-        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80" alt="Lag‘mon">
-        <div class="card-content">
-          <h3 class="dish-name">Qo‘l tortilgan lag‘mon</h3>
-          <p class="description">Go‘sht, sabzavot va maxsus sous bilan</p>
-          <div class="price">24 000 so‘m</div>
-        </div>
-      </div>
-    </div>
-  </section>
+        function changeQuantity(itemId, change) {
+            if (!quantities[itemId]) quantities[itemId] = 0;
+            quantities[itemId] = Math.max(0, quantities[itemId] + change);
+            document.getElementById(`qty-${itemId}`).textContent = quantities[itemId];
+        }
 
+        // Add to cart
+        function addToCart(itemId) {
+            const quantity = quantities[itemId] || 0;
+            if (quantity === 0) {
+                alert('Miqdorni tanlang!');
+                return;
+            }
 
-  <section id="ichimliklar" class="menu-section">
-    <h2 class="section-title">Ichimliklar</h2>
-    <div class="menu-grid">
-      <div class="menu-card">
-        <img src="image.webp " alt="Kompott" width="50px" height="0-50px">
-        <div class="card-content">
-          <h3 class="dish-name">Uy komposti</h3>
-          <p class="description">Tabiiy mevalardan tayyorlangan</p>
-          <div class="price">7 000 so‘m</div>
-        </div>
-      </div>
-    </div>
-  </section>
+            const item = menuItems.find(m => m.id === itemId);
+            const existingItem = cart.find(c => c.id === itemId);
 
-</main>
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: quantity
+                });
+            }
 
-<footer>
-  <p> bolalarning sog‘lom ovqatlanishi birinchi o‘rinda</p>
-</footer>
+            quantities[itemId] = 0;
+            document.getElementById(`qty-${itemId}`).textContent = 0;
 
-<script>
-  const navButtons = document.querySelectorAll('.nav-btn');
-  const sections   = document.querySelectorAll('.menu-section');
+            updateCartCount();
+            alert(`${item.name} savatga qo'shildi! ✅`);
+        }
 
-  function showSection(targetId) {
-    sections.forEach(sec => sec.classList.remove('active'));
-    document.getElementById(targetId).classList.add('active');
+        // Update cart count
+        function updateCartCount() {
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = total;
+        }
 
-    navButtons.forEach(btn => btn.classList.remove('active'));
-    document.querySelector(`[data-target="${targetId}"]`).classList.add('active');
-  }
+        // Load cart
+        function loadCart() {
+            const container = document.getElementById('cartItems');
+            const summarySection = document.getElementById('cartSummarySection');
 
-  navButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      showSection(btn.dataset.target);
-    });
-  });
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🛒</div>
+                        <h2 class="empty-title">Savat bo'sh</h2>
+                        <p class="empty-text">Hozircha buyurtma yo'q. Menyudan tanlang!</p>
+                        <button class="btn btn-primary" onclick="showTab('menu')">
+                            🍕 Menyuga o'tish
+                        </button>
+                    </div>
+                `;
+                summarySection.style.display = 'none';
+                return;
+            }
 
-  // Scroll effekti uchun navbar
-  window.addEventListener('scroll', () => {
-    document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 100);
-  });
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.icon}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${formatPrice(item.price)} × ${item.quantity}</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">×</button>
+                        <div class="quantity-control">
+                            <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, -1)">−</button>
+                            <span class="quantity-display">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
 
-  // Dastlab nonushta ochiq bo‘lsin
-  showSection('nonushta');
-</script>
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const serviceCharge = 1000;
+            const total = subtotal + serviceCharge;
+
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('totalAmount').textContent = formatPrice(total);
+            summarySection.style.display = 'block';
+        }
+
+        // Update cart quantity
+        function updateCartQuantity(itemId, change) {
+            const item = cart.find(c => c.id === itemId);
+            if (item) {
+                item.quantity = Math.max(1, item.quantity + change);
+                updateCartCount();
+                loadCart();
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(itemId) {
+            cart = cart.filter(c => c.id !== itemId);
+            updateCartCount();
+            loadCart();
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (cart.length === 0) return;
+            if (confirm('Savatni tozalamoqchimisiz?')) {
+                cart = [];
+                updateCartCount();
+                loadCart();
+            }
+        }
+
+        // Place order
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Savat bo\'sh!');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal + 1000;
+
+            if (total > userBalance) {
+                alert('Balansda mablag\' yetarli emas!');
+                return;
+            }
+
+            userBalance -= total;
+            document.getElementById('userBalance').textContent = formatPrice(userBalance);
+
+            const itemsList = cart.map(item => `${item.icon} ${item.name} × ${item.quantity}`).join('\n');
+            
+            cart = [];
+            updateCartCount();
+            loadCart();
+
+            alert(`✅ Buyurtma qabul qilindi!\n\nBuyurtmalar:\n${itemsList}\n\nJami: ${formatPrice(total)}\n\nTez orada tayyorlanadi!`);
+            showTab('menu');
+        }
+
+        // Show tab
+        function showTab(tab) {
+            // Update tab buttons
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach((t, index) => {
+                t.classList.remove('active');
+                if ((tab === 'menu' && index === 0) || (tab === 'cart' && index === 1)) {
+                    t.classList.add('active');
+                }
+            });
+
+            // Update sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(s => s.classList.remove('active'));
+
+            if (tab === 'menu') {
+                document.getElementById('menuSection').classList.add('active');
+            } else if (tab === 'cart') {
+                document.getElementById('cartSection').classList.add('active');
+                loadCart();
+            }
+        }
+
+        // Initialize
+        loadMenu();
+        updateCartCount();
+    </script>
 </body>
 </html>
